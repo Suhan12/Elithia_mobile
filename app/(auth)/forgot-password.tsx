@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
-import { useForm, Controller } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
 import { Feather } from '@expo/vector-icons';
-import { Colors } from '../../constants/colors';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import * as z from 'zod';
+import { Colors } from '../../constants/colors';
 
 const forgotPasswordSchema = z.object({
     email: z.string().email({ message: 'Please enter a valid email address' }),
@@ -51,7 +51,7 @@ export default function ForgotPasswordScreen() {
                         </View>
                         <Text style={{ fontSize: 24, fontWeight: '700', color: Colors.primaryNavy, marginBottom: 12 }}>Check your email</Text>
                         <Text style={{ fontSize: 16, color: Colors.textSecondary, textAlign: 'center', marginBottom: 32, lineHeight: 24 }}>
-                            We've sent a password reset link to your email address. Please check your inbox.
+                            We&apos;ve sent a password reset link to your email address. Please check your inbox.
                         </Text>
                         <TouchableOpacity
                             onPress={() => router.replace('/(auth)/login')}
@@ -64,7 +64,7 @@ export default function ForgotPasswordScreen() {
                     <View>
                         <Text style={{ fontSize: 28, fontWeight: '700', color: Colors.primaryNavy, marginBottom: 8 }}>Reset Password</Text>
                         <Text style={{ fontSize: 14, color: Colors.textSecondary, marginBottom: 32 }}>
-                            Enter your email address and we'll send you instructions to reset your password.
+                            Enter your email address and we&apos;ll send you instructions to reset your password.
                         </Text>
 
                         <View style={{ marginBottom: 24 }}>

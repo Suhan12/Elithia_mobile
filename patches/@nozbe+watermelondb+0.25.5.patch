@@ -1,0 +1,24 @@
+diff --git a/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/DatabaseBridge.kt b/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/DatabaseBridge.kt
+index ae26b17..be4be9f 100644
+--- a/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/DatabaseBridge.kt
++++ b/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/DatabaseBridge.kt
+@@ -180,7 +180,7 @@ class DatabaseBridge(private val reactContext: ReactApplicationContext) :
+                 }
+             }
+         } catch (e: SQLException) {
+-            promise.reject(functionName, e)
++            promise.reject(functionName ?: "unknown", e)
+         } finally {
+             Trace.endSection()
+         }
+@@ -221,8 +221,9 @@ class DatabaseBridge(private val reactContext: ReactApplicationContext) :
+ 
+     override fun onCatalystInstanceDestroy() {
+         // NOTE: See Database::install() for explanation
++        // NOTE: jsQueueThread was removed in React Native 0.74+, using Handler(Looper.getMainLooper()) instead
+         super.onCatalystInstanceDestroy()
+-        reactContext.catalystInstance.reactQueueConfiguration.jsQueueThread.runOnQueue {
++        android.os.Handler(android.os.Looper.getMainLooper()).post {
+             try {
+                 val clazz = Class.forName("com.nozbe.watermelondb.jsi.WatermelonJSI")
+                 val method = clazz.getDeclaredMethod("onCatalystInstanceDestroy")

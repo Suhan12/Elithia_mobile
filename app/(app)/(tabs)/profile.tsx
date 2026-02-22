@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { Colors } from '../../constants/colors';
-import { useAuthStore } from '../../stores/authStore';
+import { Colors } from '../../../constants/colors';
+import { useAuthStore } from '../../../stores/authStore';
 
 export default function ProfileScreen() {
     const { user, logout } = useAuthStore();
